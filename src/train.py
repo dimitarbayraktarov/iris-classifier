@@ -12,9 +12,7 @@ from sklearn.metrics import accuracy_score, confusion_matrix, classification_rep
 
 #Argparse
 
-parser = argparse.ArgumentParser(description="Train a Decision Tree on the Iris dataset")
-parser.add_argument("--test_size", type=float, default=0.2, help="Proportion of test data")
-parser.add_argument("--random_state", type=int, default=42, help="Random seed for reproducibility")
+parser = argparse.ArgumentParser()
 args = parser.parse_args()
 
 #Outputs
@@ -57,7 +55,6 @@ joblib.dump(model, "../outputs/iris_model.joblib")
 #Save confusion matrix as PNG
 
 disp = ConfusionMatrixDisplay(confusion_matrix=conma, display_labels=iris.target_names)
-fig, ax = plt.subplots(figsize=(6,6))
-disp.plot(ax=ax, cmap=plt.cm.Blues)
+disp.plot()
 plt.savefig("../outputs/confusion_matrix.png")
-plt.close(fig)
+plt.close()
