@@ -1,11 +1,25 @@
 #Imports
 
+import os
+import argparse
+import joblib
+import matplotlib.pyplot as plt
 import sklearn
 from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier
-from sklearn.metrics import accuracy_score, confusion_matrix
-from sklearn.metrics import classification_report
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report, ConfusionMatrixDisplay
+
+#Argparse
+
+parser = argparse.ArgumentParser(description="Train a Decision Tree on the Iris dataset")
+parser.add_argument("--test_size", type=float, default=0.2, help="Proportion of test data")
+parser.add_argument("--random_state", type=int, default=42, help="Random seed for reproducibility")
+args = parser.parse_args()
+
+#Outputs
+
+os.makedirs("outputs", exist_ok=True)
 
 #Loading data
 
@@ -35,3 +49,15 @@ print(f"Accuracy: {accuracy:.2f}")
 print(f"Confusion Matrix:\n{conma}")
 print("\nClassification Report:")
 print(classification_report(y_test, y_pred))
+
+#Save trained model to disk
+
+joblib.dump(model, "../outputs/iris_model.joblib")
+
+#Save confusion matrix as PNG
+
+disp = ConfusionMatrixDisplay(confusion_matrix=conma, display_labels=iris.target_names)
+fig, ax = plt.subplots(figsize=(6,6))
+disp.plot(ax=ax, cmap=plt.cm.Blues)
+plt.savefig("../outputs/confusion_matrix.png")
+plt.close(fig)
